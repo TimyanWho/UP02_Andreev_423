@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c9bb25b987694244a37c665d83c0065d" Name="Diagram1">
+        <EntityTypeShape EntityType="UP02_Andreev_ToysDBModel.Categories" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_Andreev_ToysDBModel.Customers" Width="1.5" PointX="0.75" PointY="13.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_Andreev_ToysDBModel.Manufacturers" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_Andreev_ToysDBModel.OrderItems" Width="1.5" PointX="5.25" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_Andreev_ToysDBModel.Orders" Width="1.5" PointX="3" PointY="14.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_Andreev_ToysDBModel.OrderStatuses" Width="1.5" PointX="0.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_Andreev_ToysDBModel.PickupPoints" Width="1.5" PointX="0.75" PointY="18.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_Andreev_ToysDBModel.Products" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_Andreev_ToysDBModel.Roles" Width="1.5" PointX="5.75" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_Andreev_ToysDBModel.Suppliers" Width="1.5" PointX="0.75" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_Andreev_ToysDBModel.sysdiagrams" Width="1.5" PointX="2.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_Andreev_ToysDBModel.Units" Width="1.5" PointX="0.75" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_Andreev_ToysDBModel.Users" Width="1.5" PointX="8" PointY="5.875" IsExpanded="true" />
+        <AssociationConnector Association="UP02_Andreev_ToysDBModel.FK_Products_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_Andreev_ToysDBModel.FK_Orders_Customers" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_Andreev_ToysDBModel.FK_Products_Manufacturers" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_Andreev_ToysDBModel.FK_OrderItems_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_Andreev_ToysDBModel.FK_OrderItems_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_Andreev_ToysDBModel.FK_Orders_OrderStatuses" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_Andreev_ToysDBModel.FK_Orders_PickupPoints" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_Andreev_ToysDBModel.FK_Products_Suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_Andreev_ToysDBModel.FK_Products_Units" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_Andreev_ToysDBModel.FK_Users_Roles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
