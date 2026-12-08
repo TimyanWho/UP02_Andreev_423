@@ -6,11 +6,18 @@ using System.Windows;
 
 namespace UP02_Andreev_toys
 {
+    /// <summary>
+    /// Предназначено для создания и редактирования заказа и его товарных позиций.
+    /// </summary>
     public partial class OrderEditWindow : Window
     {
         private readonly int? _orderId;
         private string _originalOrderDateSource;
 
+        /// <summary>
+        /// Создаёт форму добавления нового заказа или редактирования существующего.
+        /// </summary>
+        /// <param name="orderId">Идентификатор редактируемого заказа; null означает создание нового заказа.</param>
         public OrderEditWindow(int? orderId)
         {
             InitializeComponent();
@@ -33,6 +40,9 @@ namespace UP02_Andreev_toys
             }
         }
 
+        /// <summary>
+        /// Заполняет выпадающие списки покупателями, статусами и пунктами выдачи.
+        /// </summary>
         private void LoadDirectories()
         {
             CustomerComboBox.ItemsSource = Core.Context.Customers
@@ -51,6 +61,9 @@ namespace UP02_Andreev_toys
             PickupPointComboBox.SelectedValuePath = "PickupPointId";
         }
 
+        /// <summary>
+        /// Загружает выбранный заказ и его товарные позиции в поля формы.
+        /// </summary>
         private void LoadOrder()
         {
             try
@@ -107,6 +120,11 @@ namespace UP02_Andreev_toys
             }
         }
 
+        /// <summary>
+        /// Проверяет данные формы и сохраняет новый заказ либо изменения выбранного заказа и его позиций.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
             if (CustomerComboBox.SelectedValue == null || StatusComboBox.SelectedValue == null ||
@@ -230,6 +248,13 @@ namespace UP02_Andreev_toys
             }
         }
 
+        /// <summary>
+        /// Разбирает строки товарных позиций в формате «АРТИКУЛ; количество» и проверяет корректность количества.
+        /// </summary>
+        /// <param name="text">Текстовое содержимое поля товарных позиций.</param>
+        /// <param name="lines">Список разобранных пар «артикул - количество».</param>
+        /// <param name="error">Описание ошибки, если строку не удалось разобрать.</param>
+        /// <returns>true, если все строки корректны; иначе false.</returns>
         private bool TryParseItems(string text, out List<Tuple<string, int>> lines, out string error)
         {
             lines = new List<Tuple<string, int>>();
@@ -271,11 +296,20 @@ namespace UP02_Andreev_toys
             return true;
         }
 
+        /// <summary>
+        /// Отображает предупреждение о некорректно заполненных данных заказа.
+        /// </summary>
+        /// <param name="message">Текст сообщения с описанием ошибки или необходимого исправления.</param>
         private void ShowValidation(string message)
         {
             MessageBox.Show(message, "Проверьте данные", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
+        /// <summary>
+        /// Закрывает форму заказа без сохранения несохранённых изменений.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void CancelButton_Click(object sender, RoutedEventArgs e)
         {
             DialogResult = false;

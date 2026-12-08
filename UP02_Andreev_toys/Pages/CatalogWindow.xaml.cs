@@ -8,6 +8,9 @@ using System.Windows.Input;
 
 namespace UP02_Andreev_toys
 {
+    /// <summary>
+    /// Отображает каталог товаров и обрабатывает поиск, фильтрацию, сортировку и переходы по разделам.
+    /// </summary>
     public partial class CatalogWindow : Window
     {
         private readonly UserSession _session;
@@ -16,6 +19,10 @@ namespace UP02_Andreev_toys
         private string _searchText = string.Empty;
         private string _selectedSupplier = "Все поставщики";
 
+        /// <summary>
+        /// Создаёт окно каталога и настраивает элементы интерфейса в соответствии с ролью пользователя.
+        /// </summary>
+        /// <param name="session">Текущая пользовательская сессия.</param>
         public CatalogWindow(UserSession session)
         {
             InitializeComponent();
@@ -39,6 +46,9 @@ namespace UP02_Andreev_toys
             LoadProducts();
         }
 
+        /// <summary>
+        /// Загружает товары из базы данных и подготавливает данные и изображения для отображения в каталоге.
+        /// </summary>
         private void LoadProducts()
         {
             try
@@ -113,6 +123,11 @@ namespace UP02_Andreev_toys
             }
         }
 
+        /// <summary>
+        /// Проверяет, соответствует ли товар текущему текстовому запросу и выбранному фильтру каталога.
+        /// </summary>
+        /// <param name="item">Элемент, переданный представлением коллекции.</param>
+        /// <returns>true, если товар должен отображаться в каталоге; иначе false.</returns>
         private bool ProductFilter(object item)
         {
             Product product = item as Product;
@@ -143,6 +158,11 @@ namespace UP02_Andreev_toys
                    ContainsText(product.ImagePath);
         }
 
+        /// <summary>
+        /// Проверяет, содержит ли переданное значение текущий поисковый запрос без учёта регистра.
+        /// </summary>
+        /// <param name="value">Строковое значение поля товара.</param>
+        /// <returns>true, если значение соответствует поисковому запросу.</returns>
         private bool ContainsText(string value)
         {
             return !string.IsNullOrEmpty(value) &&
@@ -150,6 +170,9 @@ namespace UP02_Andreev_toys
         }
 
 
+        /// <summary>
+        /// Обновляет представление каталога с учётом текущего поискового запроса и выбранного фильтра.
+        /// </summary>
         private void ApplyCurrentFilters()
         {
             if (_productsView == null)
@@ -161,6 +184,9 @@ namespace UP02_Andreev_toys
             UpdateProductsCount();
         }
 
+        /// <summary>
+        /// Обновляет счётчик товаров и видимость сообщения об отсутствии результатов.
+        /// </summary>
         private void UpdateProductsCount()
         {
             int count = _productsView == null ? 0 : _productsView.Cast<object>().Count();
@@ -168,12 +194,22 @@ namespace UP02_Andreev_toys
             EmptyStatePanel.Visibility = count == 0 ? Visibility.Visible : Visibility.Collapsed;
         }
 
+        /// <summary>
+        /// Обрабатывает изменение поискового запроса и обновляет список товаров.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события изменения текста.</param>
         private void SearchTextBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
         {
             _searchText = SearchTextBox.Text.Trim();
             ApplyCurrentFilters();
         }
 
+        /// <summary>
+        /// Обрабатывает изменение фильтра по поставщику.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события изменения выбранного элемента.</param>
         private void SupplierComboBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
         {
             _selectedSupplier = SupplierComboBox.SelectedItem as string ?? "Все поставщики";
@@ -181,6 +217,9 @@ namespace UP02_Andreev_toys
         }
 
 
+        /// <summary>
+        /// Применяет выбранный порядок сортировки к текущему представлению каталога.
+        /// </summary>
         private void ApplyCurrentSort()
         {
             if (_productsView == null || SortComboBox == null)
@@ -207,6 +246,11 @@ namespace UP02_Andreev_toys
             }
         }
 
+        /// <summary>
+        /// Обрабатывает изменение способа сортировки каталога.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события изменения выбранного элемента.</param>
         private void SortComboBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
         {
             ApplyCurrentSort();
@@ -215,6 +259,11 @@ namespace UP02_Andreev_toys
 
         private bool _productEditorIsOpen;
 
+        /// <summary>
+        /// Открывает форму добавления нового товара для пользователя с правами администратора.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void AddProductButton_Click(object sender, RoutedEventArgs e)
         {
             if (!_session.IsAdministrator)
@@ -225,6 +274,11 @@ namespace UP02_Andreev_toys
             OpenProductEditor(null);
         }
 
+        /// <summary>
+        /// Обрабатывает выбор карточки товара и открывает редактирование при наличии соответствующих прав.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия левой кнопки мыши.</param>
         private void ProductCard_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             if (!_session.IsAdministrator)
@@ -243,6 +297,10 @@ namespace UP02_Andreev_toys
             OpenProductEditor(product.ProductId);
         }
 
+        /// <summary>
+        /// Открывает форму добавления или редактирования товара и обновляет каталог после её закрытия.
+        /// </summary>
+        /// <param name="productId">Идентификатор редактируемого товара; null означает добавление нового товара.</param>
         private void OpenProductEditor(int? productId)
         {
             if (_productEditorIsOpen)
@@ -267,6 +325,11 @@ namespace UP02_Andreev_toys
             }
         }
 
+        /// <summary>
+        /// Открывает список заказов для менеджера или администратора.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void OrdersButton_Click(object sender, RoutedEventArgs e)
         {
             if (!_session.CanViewOrders)
@@ -279,6 +342,11 @@ namespace UP02_Andreev_toys
             ordersWindow.ShowDialog();
         }
 
+        /// <summary>
+        /// Завершает текущую пользовательскую сессию и возвращает окно авторизации.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void LogoutButton_Click(object sender, RoutedEventArgs e)
         {
             LoginWindow loginWindow = new LoginWindow();

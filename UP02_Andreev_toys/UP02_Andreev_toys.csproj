@@ -183,7 +183,6 @@
     <None Include="Model.edmx.diagram">
       <DependentUpon>Model.edmx</DependentUpon>
     </None>
-    <None Include="README_FIRST_START.txt" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="EntityFramework.ru">

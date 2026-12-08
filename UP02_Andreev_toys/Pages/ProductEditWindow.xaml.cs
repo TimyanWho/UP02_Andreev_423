@@ -9,12 +9,19 @@ using System.Windows.Media.Imaging;
 
 namespace UP02_Andreev_toys
 {
+    /// <summary>
+    /// Предназначено для добавления, редактирования и удаления товара каталога.
+    /// </summary>
     public partial class ProductEditWindow : Window
     {
         private readonly int? _productId;
         private string _oldImagePath;
         private string _selectedImageFile;
 
+        /// <summary>
+        /// Создаёт форму добавления нового товара или редактирования существующего товара.
+        /// </summary>
+        /// <param name="productId">Идентификатор редактируемого товара; null означает создание новой записи.</param>
         public ProductEditWindow(int? productId)
         {
             InitializeComponent();
@@ -37,6 +44,9 @@ namespace UP02_Andreev_toys
             }
         }
 
+        /// <summary>
+        /// Заполняет выпадающие списки категориями, производителями, поставщиками и единицами измерения из базы данных.
+        /// </summary>
         private void LoadDirectoryLists()
         {
             CategoryComboBox.ItemsSource = Core.Context.Categories
@@ -60,6 +70,9 @@ namespace UP02_Andreev_toys
             UnitComboBox.SelectedValuePath = "UnitId";
         }
 
+        /// <summary>
+        /// Загружает существующий товар и устанавливает его значения в поля формы.
+        /// </summary>
         private void LoadProduct()
         {
             try
@@ -100,6 +113,11 @@ namespace UP02_Andreev_toys
             }
         }
 
+        /// <summary>
+        /// Открывает диалог выбора изображения товара и обновляет предварительный просмотр.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void SelectImageButton_Click(object sender, RoutedEventArgs e)
         {
             OpenFileDialog dialog = new OpenFileDialog
@@ -133,6 +151,11 @@ namespace UP02_Andreev_toys
             }
         }
 
+        /// <summary>
+        /// Проверяет заполнение полей и сохраняет новый товар либо изменения существующей записи в базе данных.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
             string article = ArticleTextBox.Text.Trim();
@@ -255,6 +278,11 @@ namespace UP02_Andreev_toys
             }
         }
 
+        /// <summary>
+        /// Копирует выбранное изображение в папку Images приложения и возвращает имя сохранённого файла.
+        /// </summary>
+        /// <param name="sourcePath">Полный путь к выбранному исходному файлу.</param>
+        /// <returns>Относительный путь к изображению в папке Images.</returns>
         private string SaveImageToApplicationFolder(string sourcePath)
         {
             string imagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
@@ -282,6 +310,11 @@ namespace UP02_Andreev_toys
             return "Images/" + fileName;
         }
 
+        /// <summary>
+        /// Удаляет старое пользовательское изображение, если оно отличается от сохраняемого и не является изображением-заглушкой.
+        /// </summary>
+        /// <param name="imagePath">Путь к ранее сохранённому изображению.</param>
+        /// <param name="keepImagePath">Имя изображения, которое необходимо оставить.</param>
         private void DeleteOldImage(string imagePath, string keepImagePath)
         {
             if (string.IsNullOrWhiteSpace(imagePath) || imagePath == keepImagePath)
@@ -304,6 +337,11 @@ namespace UP02_Andreev_toys
             }
         }
 
+        /// <summary>
+        /// Удаляет товар после подтверждения и предварительной проверки связей с заказами.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void DeleteProductButton_Click(object sender, RoutedEventArgs e)
         {
             if (!_productId.HasValue)
@@ -351,11 +389,20 @@ namespace UP02_Andreev_toys
             }
         }
 
+        /// <summary>
+        /// Отображает предупреждение о некорректных или незаполненных данных формы.
+        /// </summary>
+        /// <param name="message">Текст сообщения с описанием ошибки или необходимого исправления.</param>
         private void ShowValidation(string message)
         {
             MessageBox.Show(message, "Проверьте данные", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
+        /// <summary>
+        /// Закрывает форму редактирования без сохранения несохранённых изменений.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void CancelButton_Click(object sender, RoutedEventArgs e)
         {
             DialogResult = false;

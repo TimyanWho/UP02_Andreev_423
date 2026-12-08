@@ -6,11 +6,18 @@ using System.Windows.Input;
 
 namespace UP02_Andreev_toys
 {
+    /// <summary>
+    /// Отображает список заказов и предоставляет доступные текущей роли операции с ними.
+    /// </summary>
     public partial class OrdersWindow : Window
     {
         private readonly UserSession _session;
         private bool _orderEditorIsOpen;
 
+        /// <summary>
+        /// Создаёт окно списка заказов и настраивает доступные операции согласно роли пользователя.
+        /// </summary>
+        /// <param name="session">Текущая пользовательская сессия.</param>
         public OrdersWindow(UserSession session)
         {
             InitializeComponent();
@@ -29,6 +36,9 @@ namespace UP02_Andreev_toys
             LoadOrders();
         }
 
+        /// <summary>
+        /// Загружает заказы из базы данных вместе со сведениями о покупателях, товарах, пунктах выдачи и статусах.
+        /// </summary>
         private void LoadOrders()
         {
             try
@@ -87,11 +97,19 @@ namespace UP02_Andreev_toys
             }
         }
 
+        /// <summary>
+        /// Обрабатывает изменение выбранного заказа в таблице.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события изменения выбора.</param>
         private void OrdersGrid_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
         {
             UpdateActionButtons();
         }
 
+        /// <summary>
+        /// Устанавливает доступность операций с заказами с учётом роли и наличия выбранной записи.
+        /// </summary>
         private void UpdateActionButtons()
         {
             bool selected = OrdersGrid.SelectedItem is OrderSummary;
@@ -100,6 +118,11 @@ namespace UP02_Andreev_toys
             DeleteOrderButton.IsEnabled = canManage && selected;
         }
 
+        /// <summary>
+        /// Открывает форму создания нового заказа для пользователя с соответствующими правами.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void AddOrderButton_Click(object sender, RoutedEventArgs e)
         {
             if (!_session.CanManageOrders)
@@ -110,11 +133,21 @@ namespace UP02_Andreev_toys
             OpenOrderEditor(null);
         }
 
+        /// <summary>
+        /// Открывает форму редактирования выбранного заказа.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void EditOrderButton_Click(object sender, RoutedEventArgs e)
         {
             OpenSelectedOrderEditor();
         }
 
+        /// <summary>
+        /// Обрабатывает двойное нажатие по строке таблицы заказов.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события двойного нажатия.</param>
         private void OrdersGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (_session.CanManageOrders && OrdersGrid.SelectedItem is OrderSummary)
@@ -123,6 +156,9 @@ namespace UP02_Andreev_toys
             }
         }
 
+        /// <summary>
+        /// Проверяет выбор строки и открывает редактор соответствующего заказа.
+        /// </summary>
         private void OpenSelectedOrderEditor()
         {
             if (!_session.CanManageOrders)
@@ -141,6 +177,10 @@ namespace UP02_Andreev_toys
             OpenOrderEditor(selected.OrderId);
         }
 
+        /// <summary>
+        /// Открывает форму добавления или редактирования заказа и обновляет список после закрытия формы.
+        /// </summary>
+        /// <param name="orderId">Идентификатор редактируемого заказа; null означает создание нового заказа.</param>
         private void OpenOrderEditor(int? orderId)
         {
             if (_orderEditorIsOpen)
@@ -164,6 +204,11 @@ namespace UP02_Andreev_toys
             }
         }
 
+        /// <summary>
+        /// Удаляет выбранный заказ и связанные товарные позиции после подтверждения пользователя.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void DeleteOrderButton_Click(object sender, RoutedEventArgs e)
         {
             if (!_session.CanManageOrders)
@@ -218,6 +263,11 @@ namespace UP02_Andreev_toys
             }
         }
 
+        /// <summary>
+        /// Закрывает окно списка заказов и возвращает пользователя в каталог.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
             Close();

@@ -4,14 +4,25 @@ using System.Windows;
 
 namespace UP02_Andreev_toys
 {
+    /// <summary>
+    /// Предоставляет форму входа пользователя и переход в гостевой режим.
+    /// </summary>
     public partial class LoginWindow : Window
     {
+        /// <summary>
+        /// Создаёт окно авторизации и устанавливает фокус в поле логина.
+        /// </summary>
         public LoginWindow()
         {
             InitializeComponent();
             LoginTextBox.Focus();
         }
 
+        /// <summary>
+        /// Проверяет введённые учётные данные, определяет роль пользователя и открывает каталог при успешной авторизации.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void LoginButton_Click(object sender, RoutedEventArgs e)
         {
             string login = LoginTextBox.Text.Trim();
@@ -73,11 +84,20 @@ namespace UP02_Andreev_toys
             }
         }
 
+        /// <summary>
+        /// Создаёт гостевую сессию и открывает каталог без ввода логина и пароля.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия кнопки.</param>
         private void GuestButton_Click(object sender, RoutedEventArgs e)
         {
             OpenCatalog(UserSession.CreateGuest());
         }
 
+        /// <summary>
+        /// Открывает каталог с указанной пользовательской сессией и закрывает окно авторизации.
+        /// </summary>
+        /// <param name="session">Сессия пользователя, для которой открывается каталог.</param>
         private void OpenCatalog(UserSession session)
         {
             CatalogWindow catalogWindow = new CatalogWindow(session);
